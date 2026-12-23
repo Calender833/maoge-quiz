@@ -50,6 +50,7 @@
     { value: 'REAL', label: '仅真题' },
     { value: '考研真题', label: '考研真题' },
     { value: '期末真题', label: '期末真题' },
+    { value: '补充题库', label: '补充题库' },
     { value: '肖1000', label: '肖1000' },
     { value: '肖八模拟', label: '肖八' },
     { value: '肖四模拟', label: '肖四' },
@@ -58,7 +59,7 @@
   var TYPE_OPTIONS = ['全部', '单选', '多选'];
   var DIFF_OPTIONS = ['易', '中', '难'];
 
-  /* 各筛选项在默认题池（330 题）中的基数 */
+  /* 各筛选项在默认题池（不含 duplicateOf）中的基数 */
   var counts = { themes: {}, sources: {}, types: {}, diffs: {}, tags: {} };
   basePool.forEach(function (q) {
     (q.themes || []).forEach(function (t) { counts.themes[t] = (counts.themes[t] || 0) + 1; });
@@ -185,7 +186,7 @@
     if (!raw || typeof raw !== 'object') return f;
     f.themes = uniq((raw.themes || []).filter(function (t) { return !!counts.themes[t]; }));
     f.sources = uniq((raw.sources || []).filter(function (s) {
-      return s === 'REAL' || s === '考研真题' || s === '期末真题' || s === '肖1000' || s === '肖八模拟' || s === '肖四模拟' || s === '自编';
+      return s === 'REAL' || s === '考研真题' || s === '期末真题' || s === '补充题库' || s === '肖1000' || s === '肖八模拟' || s === '肖四模拟' || s === '自编';
     }));
     if (f.sources.indexOf('REAL') !== -1) f.sources = ['REAL'];
     f.tags = uniq((raw.tags || []).filter(function (t) { return TAG_LABELS.indexOf(t) !== -1; }));
@@ -410,6 +411,8 @@
         return (s.year ? s.year + ' ' : '') + '考研真题';
       case '期末真题':
         return '期末真题' + (s.academicYear ? ' ' + s.academicYear : '');
+      case '补充题库':
+        return '补充题库';
       case '肖1000':
         return '肖1000';
       case '肖八模拟':
