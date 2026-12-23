@@ -669,7 +669,7 @@
         '<span class="font-mark" aria-hidden="true">' + (f.ok ? '✓' : '✗') + '</span>' +
         '<strong>' + esc(f.label) + '</strong>' +
         '<span class="font-role">' + esc(f.role) + '</span>' +
-        '<span class="font-state">' + (f.ok ? '已检测到' : '未检测到 · 已回退') + '</span>' +
+        '<span class="font-state">' + (f.ok ? '已检测到' : '未检测到 · 用内置字体') + '</span>' +
         '</li>';
     }).join('');
     var missing = fontStatus.filter(function (f) { return !f.ok; }).map(function (f) { return f.label; });
@@ -677,7 +677,7 @@
       if (missing.length) {
         el.fontWarning.hidden = false;
         el.fontWarning.textContent = '未检测到：' + missing.join('、') +
-          '。页面已按字体回退栈改用近似字体，不影响答题；如需完全一致的版式，请安装对应字体后刷新。';
+          '。已自动改用站点内置的开源近似字体（思源宋体 / 霞鹜文楷 / Tinos），字体角色保持一致，不影响答题；如需与本机字体完全一致，可安装对应字体后刷新。';
       } else {
         el.fontWarning.hidden = true;
         el.fontWarning.textContent = '';

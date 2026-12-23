@@ -4,6 +4,39 @@
    字号下限：四号 14pt（所有可见文字不低于 14pt）
    ============================================================ */
 
+/* 内置开源字体子集（SIL OFL 1.1）：手机等未安装本地字体的设备上按角色接管显示 */
+@font-face {
+  font-family: "MaoGe Serif";
+  src: url("../fonts/maoge-serif.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MaoGe Kai";
+  src: url("../fonts/maoge-kai.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tinos";
+  src: url("../fonts/tinos-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tinos";
+  src: url("../fonts/tinos-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 
@@ -25,9 +58,10 @@
   --ochre: #8A5A12;
   --ochre-soft: #F6E9CE;
 
-  /* 字体：Times New Roman 在前保证英文数字，中文回落华文中宋 / 楷体 */
-  --font-title: "Times New Roman", "STZhongsong", "华文中宋", "Songti SC", "SimSun", serif;
-  --font-kai: "Times New Roman", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "SimSun", serif;
+  /* 字体：Times New Roman 在前保证英文数字，中文回落华文中宋 / 楷体；
+     本机缺失时由内置子集接管（Tinos → 思源宋体 / 霞鹜文楷），手机端版式不丢 */
+  --font-title: "Times New Roman", "Tinos", "STZhongsong", "华文中宋", "Songti SC", "SimSun", "MaoGe Serif", "Noto Serif SC", serif;
+  --font-kai: "Times New Roman", "Tinos", "KaiTi", "楷体", "STKaiti", "Kaiti SC", "SimSun", "MaoGe Kai", "LXGW WenKai", "MaoGe Serif", serif;
 
   --radius: 24px;
   --shadow: 0 18px 48px rgba(74, 38, 18, .14), 0 3px 10px rgba(74, 38, 18, .08);

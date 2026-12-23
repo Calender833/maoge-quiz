@@ -4,6 +4,8 @@
 
 纯静态站点，无构建步骤、无外部依赖；练习进度与错题本保存在浏览器本地（localStorage），不收集任何个人信息。
 
+字体：优先使用本机 Times New Roman / 华文中宋 / 楷体，本机缺失时自动改用随站点分发的开源子集字体（思源宋体、霞鹜文楷、Tinos，均为 SIL OFL 1.1），保证手机端标题题干宋体、选项说明楷体、英文数字 Times 风格的版式角色不丢失。
+
 ## 在线使用（GitHub Pages）
 
 https://calender833.github.io/maoge-quiz/
